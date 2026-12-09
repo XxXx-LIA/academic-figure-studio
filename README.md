@@ -29,6 +29,10 @@ codex plugin marketplace add .
 codex plugin add paper-draft-audit@personal-research-figures
 ```
 
+对于 **Antigravity**，本仓库已提供原生插件清单 `plugins/paper-draft-audit/plugin.json`（与 Codex 的 `.codex-plugin/plugin.json` 共存）。将 `plugins/paper-draft-audit/` 目录复制到 `~/.gemini/config/plugins/paper-draft-audit`（全局生效）或项目根目录的 `.agents/plugins/paper-draft-audit` 即可直接作为原生插件启用。
+
+For **Antigravity**, a native `plugins/paper-draft-audit/plugin.json` manifest is included alongside `.codex-plugin/plugin.json`. Copy `plugins/paper-draft-audit/` to `~/.gemini/config/plugins/paper-draft-audit` (global) or `.agents/plugins/paper-draft-audit` (workspace) to enable it as a native plugin.
+
 也可以将根目录的 `SKILL.md`、`references/`、`assets/` 和 `agents/` 复制到支持 Agent Skills 的应用的 `paper-draft-audit` 目录。插件版和独立 Skill 版包含相同规则。
 
 For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, and `agents/` into a `paper-draft-audit` folder in an application that supports Agent Skills. Both layouts carry the same rules.
@@ -73,3 +77,4 @@ The review rules can be read independently. Figure production requires the selec
 - [十五项个人标准 / Personal 15-point checklist](references/personal-standards.md)
 - [审核报告模板 / Audit report template](assets/audit-report-template.md)
 - [Codex 插件清单 / Codex plugin manifest](plugins/paper-draft-audit/.codex-plugin/plugin.json)
+- [Antigravity 插件清单 / Antigravity plugin manifest](plugins/paper-draft-audit/plugin.json)
