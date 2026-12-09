@@ -1,18 +1,49 @@
-# Paper Draft Audit · 论文初稿审核
+# Paper Draft Audit · 科研制图与论文初稿审核
 
-一套基于个人十五项标准的论文写作与初稿审核 skill，帮助定位论证、实验、公式、图表、引文与表达中的具体问题，并给出有依据的修改建议。
+一套面向论文的科研制图和初稿审核插件。按同一份个人绘图标准制作、修改和验收图件，并按原有十五项标准审核论文。
 
-An agent skill for manuscript drafting and review based on a personal 15-point checklist. It identifies specific issues in arguments, experiments, equations, figures, citations, and language, and provides evidence-based revision suggestions.
+A research figure and manuscript review plugin. It uses one personal figure standard for production, revision, and export checks, alongside the original 15-point manuscript checklist.
 
-## 特点 · Features
+## 制图路线 · Figure workflows
 
 | 中文 | English |
 | --- | --- |
-| 支持初稿审核、写作自检和修改后复核。 | Supports draft review, checks during writing, and review after revision. |
-| 逐项标记通过、需修改、不适用或材料不足。 | Marks each item as Pass, Needs revision, Not applicable, or Insufficient materials. |
-| 每个问题附位置、证据、影响和修改建议，并区分严重程度。 | Reports location, evidence, impact, suggested action, and severity for each issue. |
-| 保留原始结论和必要限定，不补造数据、解释或文献。 | Preserves claims and necessary qualifications without inventing data, explanations, or references. |
-| 个人排版偏好可由明确的期刊模板覆盖。 | Explicit journal requirements can override personal formatting defaults. |
+| **PowerPoint**：可编辑装置图、流程图和机制示意图。 | **PowerPoint**: Editable apparatus, process, and mechanism diagrams. |
+| **MATLAB**：定量图，保留绘图脚本、实际数据和可编辑源图。 | **MATLAB**: Quantitative plots with scripts, plotted data, and editable figures. |
+| **Origin / EditaPlot**：通过已安装的 EditaPlot 调用 Origin，保留可编辑 `.opju`、实际绘图数据和计划。 | **Origin / EditaPlot**: Run the installed EditaPlot workflow with Origin and retain the editable `.opju`, plotted data, and plan. |
+| **imagegen**：生成科研概念插图，必要时组合可编辑标注。 | **imagegen**: Generate research concept illustrations and add editable annotations where useful. |
+| **混合组图**：逐面板选择工具，保留各自源文件。 | **Mixed figures**: Choose the tool per panel and retain the corresponding source files. |
+
+所有路线共用 [全局绘图标准](references/figure-standards.md)。正式论文 PNG 默认 **1200 dpi、24 位彩色（8 位/通道 RGB，无 Alpha）**。使用原始 PNG 核验实际像素尺寸、分辨率元数据和颜色类型。
+
+All routes share the [global figure standard](references/figure-standards.md). The default for publication PNGs is **1200 dpi in 24-bit color (8 bits per RGB channel, no alpha)**. Check pixel dimensions, resolution metadata, and color type against the original PNG.
+
+## 安装与使用 · Installation and usage
+
+在克隆或解压后的仓库根目录运行以下命令安装 Codex 插件。
+
+From the root of a cloned or extracted copy of this repository, run the following commands to install the Codex plugin.
+
+```shell
+codex plugin marketplace add .
+codex plugin add paper-draft-audit@personal-research-figures
+```
+
+也可以将根目录的 `SKILL.md`、`references/`、`assets/` 和 `agents/` 复制到支持 Agent Skills 的应用的 `paper-draft-audit` 目录。插件版和独立 Skill 版包含相同规则。
+
+For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, and `agents/` into a `paper-draft-audit` folder in an application that supports Agent Skills. Both layouts carry the same rules.
+
+```text
+用 $paper-draft-audit 将这份 Excel 数据画成 Origin 论文图，保留可编辑工程并检查正式导出。
+Use $paper-draft-audit to plot these Excel data in Origin, retain the editable project, and verify the publication export.
+
+用 $paper-draft-audit 审核这份论文初稿，给出位置、证据和修改建议。
+Use $paper-draft-audit to review this manuscript and report locations, evidence, and suggested revisions.
+```
+
+审核规则可独立阅读。实际制图依赖所选后端。Origin 需要 Windows、Origin/OriginPro 和已安装且通过环境检查的 EditaPlot；生图需要宿主提供 imagegen 工具。仅有内嵌图时，源文件规格标为材料不足。
+
+The review rules can be read independently. Figure production requires the selected backend. Origin requires Windows, Origin/OriginPro, and an installed EditaPlot setup that passes its environment checks. Image generation requires the host's imagegen tool. With embedded figures alone, source export settings are marked as insufficiently evidenced.
 
 ## 检查范围 · Checklist
 
@@ -34,46 +65,11 @@ An agent skill for manuscript drafting and review based on a personal 15-point c
 | 14 | 多余连字符、套话与表达冗余 | Unnecessary hyphenation, stock phrases, and redundancy |
 | 15 | 叙述时态与时间逻辑 | Verb tense and temporal consistency |
 
-## 使用 · Usage
-
-将整个仓库文件夹作为 `paper-draft-audit` 安装到目标应用的 skills 目录，保留 `references/` 和 `assets/` 的相对路径。具体目录与调用语法以目标应用为准。
-
-Install the complete repository folder as `paper-draft-audit` in your agent application's skills directory. Preserve the relative paths to `references/` and `assets/`. Installation locations and invocation syntax depend on the application.
-
-**Codex**
-
-```text
-请使用 $paper-draft-audit 按我的十五项标准审核这份论文初稿。
-先审不改，逐项给出状态、位置、证据和修改建议。
-
-Use $paper-draft-audit to review this manuscript against the 15-point checklist.
-Review without editing; report status, location, evidence, and suggested revisions.
-```
-
-**Claude Code**
-
-```text
-/paper-draft-audit 审核这份论文初稿，先审不改。
-/paper-draft-audit Review this manuscript without editing it.
-```
-
-规则主要使用简体中文，审核报告按用户要求的语言输出。核心清单不需要运行时依赖；原图检查、PDF/DOCX 读取和引用核验取决于目标 agent 的工具。无法核验的项目标为材料不足。
-
-The rules are primarily written in Simplified Chinese; reports follow the user's requested language. The core checklist has no runtime dependencies. Figure inspection, PDF/DOCX reading, and citation verification depend on the target agent's tools. Unverifiable items are marked as Insufficient materials.
-
 ## 文件 · Files
 
-```text
-paper-draft-audit/
-├── README.md
-├── SKILL.md
-├── references/personal-standards.md
-├── assets/audit-report-template.md
-└── agents/openai.yaml
-```
-
-- [SKILL.md](SKILL.md)：审核流程与判断规则 · Review workflow and decision rules.
-- [personal-standards.md](references/personal-standards.md)：完整十五项标准 · Complete 15-point checklist.
-- [audit-report-template.md](assets/audit-report-template.md)：审核报告模板 · Review report template.
-- `agents/openai.yaml`：Codex 界面元数据 · Codex interface metadata.
-
+- [SKILL.md](SKILL.md) · 统一入口 / Main entry point
+- [全局绘图标准 / Global figure standard](references/figure-standards.md)
+- [科研图制作流程 / Figure production workflow](references/figure-workflow.md)
+- [十五项个人标准 / Personal 15-point checklist](references/personal-standards.md)
+- [审核报告模板 / Audit report template](assets/audit-report-template.md)
+- [Codex 插件清单 / Codex plugin manifest](plugins/paper-draft-audit/.codex-plugin/plugin.json)

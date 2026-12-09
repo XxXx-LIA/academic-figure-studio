@@ -1,0 +1,20 @@
+{
+  "name": "personal-research-figures",
+  "interface": {
+    "displayName": "个人科研制图"
+  },
+  "plugins": [
+    {
+      "name": "paper-draft-audit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/paper-draft-audit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

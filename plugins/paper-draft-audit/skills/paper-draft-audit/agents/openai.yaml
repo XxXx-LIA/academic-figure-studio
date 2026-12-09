@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研制图与论文初稿审核"
+  short_description: "统一科研制图、导出验收和论文初稿审核，支持定量图、示意图与概念插图"
+  default_prompt: "请使用 $paper-draft-audit 按我的全局绘图标准制作这张科研图，保留源文件并核验正式导出。"
