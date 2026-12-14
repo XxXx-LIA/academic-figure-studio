@@ -12,11 +12,16 @@ A research figure and manuscript review plugin. It uses one personal figure stan
 | **MATLAB**：定量图，保留绘图脚本、实际数据和可编辑源图。 | **MATLAB**: Quantitative plots with scripts, plotted data, and editable figures. |
 | **Origin / EditaPlot**：通过已安装的 EditaPlot 调用 Origin，保留可编辑 `.opju`、实际绘图数据和计划。 | **Origin / EditaPlot**: Run the installed EditaPlot workflow with Origin and retain the editable `.opju`, plotted data, and plan. |
 | **imagegen**：生成科研概念插图，必要时组合可编辑标注。 | **imagegen**: Generate research concept illustrations and add editable annotations where useful. |
+| **Vivid Illustration**：模板选图、Python 数据图、SVG 架构图、可编辑 PPTX 与整篇图集规划。 | **Vivid Illustration**: Template selection, Python plots, SVG architecture diagrams, editable PPTX, and manuscript-wide figure planning. |
 | **混合组图**：逐面板选择工具，保留各自源文件。 | **Mixed figures**: Choose the tool per panel and retain the corresponding source files. |
 
 所有路线共用 [全局绘图标准](references/figure-standards.md)。正式论文 PNG 默认 **1200 dpi、24 位彩色（8 位/通道 RGB，无 Alpha）**。使用原始 PNG 核验实际像素尺寸、分辨率元数据和颜色类型。
 
 All routes share the [global figure standard](references/figure-standards.md). The default for publication PNGs is **1200 dpi in 24-bit color (8 bits per RGB channel, no alpha)**. Check pixel dimensions, resolution metadata, and color type against the original PNG.
+
+第五条路线调用单独安装的 [Vivid Illustration](https://github.com/yjz211/vivid-illustration-skill)。本仓库仅提供调用规则。Vivid 的模板和运行环境由用户在本地配置，图件沿用本插件的全局标准。
+
+The fifth workflow calls a separately installed [Vivid Illustration](https://github.com/yjz211/vivid-illustration-skill). Its assets and runtime stay local. The same global figure standard applies to its outputs.
 
 ## 安装与使用 · Installation and usage
 
@@ -38,6 +43,9 @@ For **Antigravity**, a native `plugins/paper-draft-audit/plugin.json` manifest i
 For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, and `agents/` into a `paper-draft-audit` folder in an application that supports Agent Skills. Both layouts carry the same rules.
 
 ```text
+用 $paper-draft-audit 调用 Vivid，根据我的控制策略制作两版架构图，选定后导出可编辑 PPTX 和 SVG。
+Use $paper-draft-audit with Vivid to propose two control diagrams, then export the selected design as editable PPTX and SVG.
+
 用 $paper-draft-audit 将这份 Excel 数据画成 Origin 论文图，保留可编辑工程并检查正式导出。
 Use $paper-draft-audit to plot these Excel data in Origin, retain the editable project, and verify the publication export.
 
