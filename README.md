@@ -1,8 +1,8 @@
-# Paper Draft Audit · 科研制图与论文初稿审核
+# Academic Figure Studio · 学术绘图工作室
 
-一套面向论文的科研制图和初稿审核插件。按同一份个人绘图标准制作、修改和验收图件，并按原有十五项标准审核论文。
+五条制图路线共用一份全局标准，支持图集规划、制作、修改和出版验收。
 
-A research figure and manuscript review plugin. It uses one personal figure standard for production, revision, and export checks, alongside the original 15-point manuscript checklist.
+Five figure workflows share a single standard for planning, production, revision, and publication checks.
 
 ## 制图路线 · Figure workflows
 
@@ -31,58 +31,27 @@ From the root of a cloned or extracted copy of this repository, run the followin
 
 ```shell
 codex plugin marketplace add .
-codex plugin add paper-draft-audit@personal-research-figures
+codex plugin add academic-figure-studio@personal-research-figures
 ```
 
-对于 **Antigravity**，本仓库已提供原生插件清单 `plugins/paper-draft-audit/plugin.json`（与 Codex 的 `.codex-plugin/plugin.json` 共存）。将 `plugins/paper-draft-audit/` 目录复制到 `~/.gemini/config/plugins/paper-draft-audit`（全局生效）或项目根目录的 `.agents/plugins/paper-draft-audit` 即可直接作为原生插件启用。
+对于 **Antigravity**，本仓库已提供原生插件清单 `plugins/academic-figure-studio/plugin.json`（与 Codex 的 `.codex-plugin/plugin.json` 共存）。将 `plugins/academic-figure-studio/` 目录复制到 `~/.gemini/config/plugins/academic-figure-studio`（全局生效）或项目根目录的 `.agents/plugins/academic-figure-studio` 即可直接作为原生插件启用。
 
-For **Antigravity**, a native `plugins/paper-draft-audit/plugin.json` manifest is included alongside `.codex-plugin/plugin.json`. Copy `plugins/paper-draft-audit/` to `~/.gemini/config/plugins/paper-draft-audit` (global) or `.agents/plugins/paper-draft-audit` (workspace) to enable it as a native plugin.
+For **Antigravity**, a native `plugins/academic-figure-studio/plugin.json` manifest is included alongside `.codex-plugin/plugin.json`. Copy `plugins/academic-figure-studio/` to `~/.gemini/config/plugins/academic-figure-studio` (global) or `.agents/plugins/academic-figure-studio` (workspace) to enable it as a native plugin.
 
-也可以将根目录的 `SKILL.md`、`references/`、`assets/` 和 `agents/` 复制到支持 Agent Skills 的应用的 `paper-draft-audit` 目录。插件版和独立 Skill 版包含相同规则。
+也可以将根目录的 `SKILL.md`、`references/`、`assets/` 和 `agents/` 复制到支持 Agent Skills 的应用的 `academic-figure-studio` 目录。插件版和独立 Skill 版包含相同规则。
 
-For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, and `agents/` into a `paper-draft-audit` folder in an application that supports Agent Skills. Both layouts carry the same rules.
+For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, and `agents/` into a `academic-figure-studio` folder in an application that supports Agent Skills. Both layouts carry the same rules.
 
 ```text
-用 $paper-draft-audit 调用 Vivid，根据我的控制策略制作两版架构图，选定后导出可编辑 PPTX 和 SVG。
-Use $paper-draft-audit with Vivid to propose two control diagrams, then export the selected design as editable PPTX and SVG.
+用 $academic-figure-studio 调用 Vivid，根据我的控制策略制作两版架构图，选定后导出可编辑 PPTX 和 SVG。
+Use $academic-figure-studio with Vivid to propose two control diagrams, then export the selected design as editable PPTX and SVG.
 
-用 $paper-draft-audit 将这份 Excel 数据画成 Origin 论文图，保留可编辑工程并检查正式导出。
-Use $paper-draft-audit to plot these Excel data in Origin, retain the editable project, and verify the publication export.
-
-用 $paper-draft-audit 审核这份论文初稿，给出位置、证据和修改建议。
-Use $paper-draft-audit to review this manuscript and report locations, evidence, and suggested revisions.
+用 $academic-figure-studio 将这份 Excel 数据画成 Origin 论文图，保留可编辑工程并检查正式导出。
+Use $academic-figure-studio to plot these Excel data in Origin, retain the editable project, and verify the publication export.
 ```
 
-审核规则可独立阅读。实际制图依赖所选后端。Origin 需要 Windows、Origin/OriginPro 和已安装且通过环境检查的 EditaPlot；生图需要宿主提供 imagegen 工具。仅有内嵌图时，源文件规格标为材料不足。
+## 论文审核联动 · Manuscript review
 
-The review rules can be read independently. Figure production requires the selected backend. Origin requires Windows, Origin/OriginPro, and an installed EditaPlot setup that passes its environment checks. Image generation requires the host's imagegen tool. With embedded figures alone, source export settings are marked as insufficiently evidenced.
+原有的 `paper-draft-audit` 已迁入[学术论文工作台](https://github.com/XxXx-LIA/academic-manuscript-workbench)。工作台按图号调用本插件的[全局绘图标准](references/figure-standards.md)，核对正文和图件。升级时请用新名称安装绘图插件，并停用旧版同名审核插件。
 
-## 检查范围 · Checklist
-
-| # | 中文 | English |
-| --- | --- | --- |
-| 01 | 公式变量首次定义 | Definitions of symbols at first use |
-| 02 | 缩写首次给出全称 | Expansion of abbreviations at first use |
-| 03 | 摘要中的具体应用场景 | Concrete application context in the abstract |
-| 04 | 引言中的研究缺口与贡献 | Research gap and contributions in the introduction |
-| 05 | 实验是否支持主张且组织清晰 | Alignment and organization of experiments |
-| 06 | 结果解释、分析与适用边界 | Interpretation of results and scope of claims |
-| 07 | 图形风格、可读性与图例 | Figure consistency, readability, and legends |
-| 08 | 单位、量纲与数字排版 | Units, dimensions, and numerical typography |
-| 09 | 多式共用编号与公式结构 | Grouped equations, numbering, and structure |
-| 10 | 上下标及图文符号一致 | Consistent notation across text, equations, and figures |
-| 11 | 参考文献格式与出版元数据 | Reference formatting and publication metadata |
-| 12 | 引用是否支持具体论断和 gap | Support for claims and research gaps from citations |
-| 13 | 标题、子图标识与图注 | Headings, subfigure labels, and captions |
-| 14 | 多余连字符、套话与表达冗余 | Unnecessary hyphenation, stock phrases, and redundancy |
-| 15 | 叙述时态与时间逻辑 | Verb tense and temporal consistency |
-
-## 文件 · Files
-
-- [SKILL.md](SKILL.md) · 统一入口 / Main entry point
-- [全局绘图标准 / Global figure standard](references/figure-standards.md)
-- [科研图制作流程 / Figure production workflow](references/figure-workflow.md)
-- [十五项个人标准 / Personal 15-point checklist](references/personal-standards.md)
-- [审核报告模板 / Audit report template](assets/audit-report-template.md)
-- [Codex 插件清单 / Codex plugin manifest](plugins/paper-draft-audit/.codex-plugin/plugin.json)
-- [Antigravity 插件清单 / Antigravity plugin manifest](plugins/paper-draft-audit/plugin.json)
+The original 15-point review skill now lives in the manuscript workbench. It uses this studio’s [figure workflow](references/figure-workflow.md) for artwork checks. Install the renamed studio and retire the old combined plugin when upgrading.

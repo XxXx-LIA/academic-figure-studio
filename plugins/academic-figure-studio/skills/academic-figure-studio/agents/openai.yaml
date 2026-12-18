@@ -1,0 +1,4 @@
+interface:
+  display_name: "学术绘图工作室"
+  short_description: "统一五条科研制图路线，制作和审核论文插图、数据图、架构图及出版文件"
+  default_prompt: "请使用 $academic-figure-studio 按全局标准制作科研图并检查源文件和导出。"
