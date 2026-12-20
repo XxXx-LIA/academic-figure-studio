@@ -1,6 +1,6 @@
 {
   "name": "academic-figure-studio",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "统一学术制图、图件审核和出版导出验收。",
   "skills": "./skills/",
   "interface": {

@@ -23,6 +23,30 @@ All routes share the [global figure standard](references/figure-standards.md). T
 
 The fifth workflow calls a separately installed [Vivid Illustration](https://github.com/yjz211/vivid-illustration-skill). Its assets and runtime stay local. The same global figure standard applies to its outputs.
 
+## Origin 配色库 · Origin palettes
+
+16 套配色，共 164 个色块，保留 Origin 中的名称和从左到右的色序。可直接说「用第 11 套 BlueOrange 画两组对比图」，或「为这三条曲线自动选色，避开上次的第 2、6 套」。
+
+The library preserves the names and original order of 164 swatches across 16 palettes. Try “Use BlueOrange (11) for a two-group comparison” or “Pick colors for three curves, excluding palettes 2 and 6.”
+
+![16 套 Origin 色卡 · All 16 Origin palettes](docs/Origin-16.svg)
+
+[交互色卡 · Download HTML and open locally](docs/Origin-16.html) · [RGB / HEX CSV](docs/Origin-16.csv) · [JSON](assets/origin-palettes.json) · [选色指南 · Palette guide](references/origin-palettes.md)
+
+下载 HTML 后在浏览器打开，点击色块复制 HEX，点击名称复制整套。自动选色会根据图形用途、系列数量和项目代号筛选方案。不同图组可换代号；同一论文中已有的方法和工况沿用已记录的颜色映射。用 `--avoid` 排除近期使用的编号。
+
+Open the downloaded HTML locally. Click a swatch to copy its HEX value or a name to copy the entire palette. Automatic selection uses plot type, series count, and a stable project key. Reuse saved method-to-color mappings for related figures. Use `--avoid` to exclude recently used palettes.
+
+在仓库根目录运行以下示例。脚本只依赖 Python 3 标准库，输出 HEX、RGB 和 MATLAB 矩阵。
+
+Run these examples from the repository root. The selector uses only the Python 3 standard library and returns HEX, RGB, and a MATLAB matrix.
+
+```shell
+python scripts/select_palette.py --kind series --count 3 --key studyA-methods --avoid 2 6
+python scripts/select_palette.py --kind diverging --palette BlueOrange
+python scripts/select_palette.py --kind sequential --palette 9 --reverse
+```
+
 ## 安装与使用 · Installation and usage
 
 在克隆或解压后的仓库根目录运行以下命令安装 Codex 插件。
@@ -38,9 +62,9 @@ codex plugin add academic-figure-studio@personal-research-figures
 
 For **Antigravity**, a native `plugins/academic-figure-studio/plugin.json` manifest is included alongside `.codex-plugin/plugin.json`. Copy `plugins/academic-figure-studio/` to `~/.gemini/config/plugins/academic-figure-studio` (global) or `.agents/plugins/academic-figure-studio` (workspace) to enable it as a native plugin.
 
-也可以将根目录的 `SKILL.md`、`references/`、`assets/` 和 `agents/` 复制到支持 Agent Skills 的应用的 `academic-figure-studio` 目录。插件版和独立 Skill 版包含相同规则。
+也可以将根目录的 `SKILL.md`、`references/`、`assets/`、`scripts/` 和 `agents/` 复制到支持 Agent Skills 的应用的 `academic-figure-studio` 目录。插件版和独立 Skill 版包含相同规则。
 
-For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, and `agents/` into a `academic-figure-studio` folder in an application that supports Agent Skills. Both layouts carry the same rules.
+For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, `scripts/`, and `agents/` into an `academic-figure-studio` folder in an application that supports Agent Skills. Both layouts carry the same rules.
 
 ```text
 用 $academic-figure-studio 调用 Vivid，根据我的控制策略制作两版架构图，选定后导出可编辑 PPTX 和 SVG。

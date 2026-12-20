@@ -1,0 +1,165 @@
+﻿编号,Origin 名称,色序,HEX,R,G,B
+1,RainbowGray-13c,1,#43001C,67,0,28
+1,RainbowGray-13c,2,#95003E,149,0,62
+1,RainbowGray-13c,3,#CA324C,202,50,76
+1,RainbowGray-13c,4,#EB6046,235,96,70
+1,RainbowGray-13c,5,#F99655,249,150,85
+1,RainbowGray-13c,6,#FED993,254,217,147
+1,RainbowGray-13c,7,#D5ECBB,213,236,187
+1,RainbowGray-13c,8,#8ECFB0,142,207,176
+1,RainbowGray-13c,9,#57B1AB,87,177,171
+1,RainbowGray-13c,10,#397DB7,57,125,183
+1,RainbowGray-13c,11,#7A6BB8,122,107,184
+1,RainbowGray-13c,12,#584A99,88,74,153
+1,RainbowGray-13c,13,#292247,41,34,71
+2,The Fig Cheese10,1,#A10129,161,1,41
+2,The Fig Cheese10,2,#B92A47,185,42,71
+2,The Fig Cheese10,3,#D15365,209,83,101
+2,The Fig Cheese10,4,#ECB762,236,183,98
+2,The Fig Cheese10,5,#E5A44A,229,164,74
+2,The Fig Cheese10,6,#D48C32,212,140,50
+2,The Fig Cheese10,7,#C1790B,193,121,11
+2,The Fig Cheese10,8,#1A4E40,26,78,64
+2,The Fig Cheese10,9,#3A6A5A,58,106,90
+2,The Fig Cheese10,10,#5A8676,90,134,118
+3,Unfinish Poem10,1,#C26E78,194,110,120
+3,Unfinish Poem10,2,#CE848B,206,132,139
+3,Unfinish Poem10,3,#D99B9B,217,155,155
+3,Unfinish Poem10,4,#E0B2A9,224,178,169
+3,Unfinish Poem10,5,#E6C9B7,230,201,183
+3,Unfinish Poem10,6,#DACDBD,218,205,189
+3,Unfinish Poem10,7,#BECAC4,190,202,196
+3,Unfinish Poem10,8,#9EB7C3,158,183,195
+3,Unfinish Poem10,9,#7A9CAE,122,156,174
+3,Unfinish Poem10,10,#5A7D96,90,125,150
+4,Everlasting life force10,1,#D92057,217,32,87
+4,Everlasting life force10,2,#D6365E,214,54,94
+4,Everlasting life force10,3,#D44968,212,73,104
+4,Everlasting life force10,4,#D25E6E,210,94,110
+4,Everlasting life force10,5,#D07376,208,115,118
+4,Everlasting life force10,6,#CF887E,207,136,126
+4,Everlasting life force10,7,#CD9D85,205,157,133
+4,Everlasting life force10,8,#CCAF8E,204,175,142
+4,Everlasting life force10,9,#C9C496,201,196,150
+4,Everlasting life force10,10,#C7DD9E,199,221,158
+5,Miffy's Palette10,1,#F26522,242,101,34
+5,Miffy's Palette10,2,#F6861A,246,134,26
+5,Miffy's Palette10,3,#FAA711,250,167,17
+5,Miffy's Palette10,4,#FFC800,255,200,0
+5,Miffy's Palette10,5,#BEBF27,190,191,39
+5,Miffy's Palette10,6,#68A72D,104,167,45
+5,Miffy's Palette10,7,#01712A,1,113,42
+5,Miffy's Palette10,8,#006850,0,104,80
+5,Miffy's Palette10,9,#035D74,3,93,116
+5,Miffy's Palette10,10,#005599,0,85,153
+6,Going with the Flow10,1,#3B4254,59,66,84
+6,Going with the Flow10,2,#455268,69,82,104
+6,Going with the Flow10,3,#50647E,80,100,126
+6,Going with the Flow10,4,#587995,88,121,149
+6,Going with the Flow10,5,#608FAC,96,143,172
+6,Going with the Flow10,6,#62ABC1,98,171,193
+6,Going with the Flow10,7,#61C1D4,97,193,212
+6,Going with the Flow10,8,#65DBE5,101,219,229
+6,Going with the Flow10,9,#72F2F2,114,242,242
+6,Going with the Flow10,10,#8BFFFF,139,255,255
+7,Rose on the Ruins10,1,#8C8C8C,140,140,140
+7,Rose on the Ruins10,2,#A6A6A6,166,166,166
+7,Rose on the Ruins10,3,#BFBFBF,191,191,191
+7,Rose on the Ruins10,4,#D9D9D9,217,217,217
+7,Rose on the Ruins10,5,#E8D0D0,232,208,208
+7,Rose on the Ruins10,6,#D6A3A3,214,163,163
+7,Rose on the Ruins10,7,#C47676,196,118,118
+7,Rose on the Ruins10,8,#B34D4D,179,77,77
+7,Rose on the Ruins10,9,#992626,153,38,38
+7,Rose on the Ruins10,10,#800000,128,0,0
+8,Fire,1,#300000,48,0,0
+8,Fire,2,#8B0800,139,8,0
+8,Fire,3,#E51800,229,24,0
+8,Fire,4,#FF3E1C,255,62,28
+8,Fire,5,#FF5B00,255,91,0
+8,Fire,6,#FF9000,255,144,0
+8,Fire,7,#FFC600,255,198,0
+8,Fire,8,#FFFF7D,255,255,125
+9,Viridis,1,#FDE724,253,231,36
+9,Viridis,2,#B4DD2B,180,221,43
+9,Viridis,3,#6BCD58,107,205,88
+9,Viridis,4,#35B778,53,183,120
+9,Viridis,5,#1E9C88,30,156,136
+9,Viridis,6,#25828D,37,130,141
+9,Viridis,7,#30678D,48,103,141
+9,Viridis,8,#3D4989,61,73,137
+9,Viridis,9,#472777,71,39,119
+9,Viridis,10,#440154,68,1,84
+10,Plasma,1,#EFF821,239,248,33
+10,Plasma,2,#FCC826,252,200,38
+10,Plasma,3,#FA9D3A,250,157,58
+10,Plasma,4,#EC7853,236,120,83
+10,Plasma,5,#D7566B,215,86,107
+10,Plasma,6,#BC3684,188,54,132
+10,Plasma,7,#9B179E,155,23,158
+10,Plasma,8,#7200A8,114,0,168
+10,Plasma,9,#45029E,69,2,158
+10,Plasma,10,#0C0786,12,7,134
+11,BlueOrange,1,#01756D,1,117,109
+11,BlueOrange,2,#019E93,1,158,147
+11,BlueOrange,3,#25C6B8,37,198,184
+11,BlueOrange,4,#B5E8D8,181,232,216
+11,BlueOrange,5,#FED5A9,254,213,169
+11,BlueOrange,6,#FE8E2C,254,142,44
+11,BlueOrange,7,#D36607,211,102,7
+11,BlueOrange,8,#9C4900,156,73,0
+12,Warming,1,#08306B,8,48,107
+12,Warming,2,#08519C,8,81,156
+12,Warming,3,#2171B5,33,113,181
+12,Warming,4,#4292C6,66,146,198
+12,Warming,5,#6BAED6,107,174,214
+12,Warming,6,#9ECAE1,158,202,225
+12,Warming,7,#C6DBEF,198,219,239
+12,Warming,8,#DEEBF7,222,235,247
+12,Warming,9,#FEE0D2,254,224,210
+12,Warming,10,#FCBBA1,252,187,161
+12,Warming,11,#FC9272,252,146,114
+12,Warming,12,#FB6A4A,251,106,74
+12,Warming,13,#EF3B2C,239,59,44
+12,Warming,14,#CB181D,203,24,29
+12,Warming,15,#A50F15,165,15,21
+12,Warming,16,#67000D,103,0,13
+13,RedPurple,1,#43001C,67,0,28
+13,RedPurple,2,#95003E,149,0,62
+13,RedPurple,3,#CA324C,202,50,76
+13,RedPurple,4,#EB6046,235,96,70
+13,RedPurple,5,#F99655,249,150,85
+13,RedPurple,6,#FED993,254,217,147
+13,RedPurple,7,#D5ECBB,213,236,187
+13,RedPurple,8,#8ECFB0,142,207,176
+13,RedPurple,9,#57B1AB,87,177,171
+13,RedPurple,10,#397DB7,57,125,183
+13,RedPurple,11,#584A99,88,74,153
+13,RedPurple,12,#292247,41,34,71
+14,RainbowGray-7c,1,#BB2148,187,33,72
+14,RainbowGray-7c,2,#F06844,240,104,68
+14,RainbowGray-7c,3,#FDBD73,253,189,115
+14,RainbowGray-7c,4,#ACCC84,172,204,132
+14,RainbowGray-7c,5,#85CCAE,133,204,174
+14,RainbowGray-7c,6,#449CB4,68,156,180
+14,RainbowGray-7c,7,#515FA9,81,95,169
+15,Inferno,1,#FCFEA4,252,254,164
+15,Inferno,2,#F7D03B,247,208,59
+15,Inferno,3,#FB9906,251,153,6
+15,Inferno,4,#ED6825,237,104,37
+15,Inferno,5,#CE4346,206,67,70
+15,Inferno,6,#A42C5F,164,44,95
+15,Inferno,7,#781C6D,120,28,109
+15,Inferno,8,#4A0B6A,74,11,106
+15,Inferno,9,#1A0B41,26,11,65
+15,Inferno,10,#000003,0,0,3
+16,Carpet of Autumn Gold-10c,1,#95AE61,149,174,97
+16,Carpet of Autumn Gold-10c,2,#B1C66A,177,198,106
+16,Carpet of Autumn Gold-10c,3,#CFC865,207,200,101
+16,Carpet of Autumn Gold-10c,4,#E8C655,232,198,85
+16,Carpet of Autumn Gold-10c,5,#FAC03D,250,192,61
+16,Carpet of Autumn Gold-10c,6,#E99B31,233,155,49
+16,Carpet of Autumn Gold-10c,7,#E08024,224,128,36
+16,Carpet of Autumn Gold-10c,8,#B45212,180,82,18
+16,Carpet of Autumn Gold-10c,9,#8B3908,139,57,8
+16,Carpet of Autumn Gold-10c,10,#6D2600,109,38,0
