@@ -1,27 +1,40 @@
 # Academic Figure Studio · 学术绘图工作室
 
-五条制图路线共用一份全局标准，支持图集规划、制作、修改和出版验收。
+**v2.3.0** 将正式制图限定为 MATLAB、Origin 和 PPTX。先确定论文配色和图件证据，再选工具，最后重开原生工程检查图元、数据与导出。
 
-Five figure workflows share a single standard for planning, production, revision, and publication checks.
+**v2.3.0** uses three production formats. Plan the evidence and manuscript palette first, then reopen each native file and check its objects, data and exports.
 
-## 制图路线 · Figure workflows
+| 出口 · Output | 适用场景与交付 | Use and deliverables |
+| --- | --- | --- |
+| MATLAB | 仿真、统计、三维场和轨迹。交付 FIG、M 脚本、XLSX 和导出图。 | Simulation, statistics, 3D fields and trajectories. Keep the FIG, MATLAB script, plotted workbook and exports. |
+| Origin / EditaPlot | 实验数据、谱图和精细排版。保留 OPJU、数据、计划及回读记录。 | Experimental plots, spectra and fine layout. Keep the OPJU, data, render plan and readback. |
+| PPTX | 框架、控制图和组版。保留原生对象，定量面板另附源工程。 | Diagrams, control systems and assembly. Preserve editable objects and the source projects of quantitative panels. |
 
-| 中文 | English |
-| --- | --- |
-| **PowerPoint**：可编辑装置图、流程图和机制示意图。 | **PowerPoint**: Editable apparatus, process, and mechanism diagrams. |
-| **MATLAB**：定量图，保留绘图脚本、实际数据和可编辑源图。 | **MATLAB**: Quantitative plots with scripts, plotted data, and editable figures. |
-| **Origin / EditaPlot**：通过已安装的 EditaPlot 调用 Origin，保留可编辑 `.opju`、实际绘图数据和计划。 | **Origin / EditaPlot**: Run the installed EditaPlot workflow with Origin and retain the editable `.opju`, plotted data, and plan. |
-| **imagegen**：生成科研概念插图，必要时组合可编辑标注。 | **imagegen**: Generate research concept illustrations and add editable annotations where useful. |
-| **Vivid Illustration**：模板选图、Python 数据图、SVG 架构图、可编辑 PPTX 与整篇图集规划。 | **Vivid Illustration**: Template selection, Python plots, SVG architecture diagrams, editable PPTX, and manuscript-wide figure planning. |
-| **混合组图**：逐面板选择工具，保留各自源文件。 | **Mixed figures**: Choose the tool per panel and retain the corresponding source files. |
+[Vivid](https://github.com/yjz211/vivid-illustration-skill) 仅作可选的图型与设计参考，资源库留在本地。Python 只做选色、数据处理、原生软件自动化与验收。旧版 Python 三维渲染器已由 [MATLAB 脚本](scripts/plot_spatial.m) 接替。现有图可继续使用已有工程和配色文件。
 
-所有路线共用 [全局绘图标准](references/figure-standards.md)。正式论文 PNG 默认 **1200 dpi、24 位彩色（8 位/通道 RGB，无 Alpha）**。使用原始 PNG 核验实际像素尺寸、分辨率元数据和颜色类型。
+Vivid is an optional design reference. Its assets stay local. Python assists with palettes, data preparation, native application automation and validation. The [MATLAB helper](scripts/plot_spatial.m) replaces the former Python 3D renderer. Existing project and palette files remain usable.
 
-All routes share the [global figure standard](references/figure-standards.md). The default for publication PNGs is **1200 dpi in 24-bit color (8 bits per RGB channel, no alpha)**. Check pixel dimensions, resolution metadata, and color type against the original PNG.
+[全局标准 · Standards](references/figure-standards.md) · [制作流程 · Workflow](references/figure-workflow.md) · [图型选择和 MATLAB 示例 · Plot selection and examples](references/figure-types.md)
 
-第五条路线调用单独安装的 [Vivid Illustration](https://github.com/yjz211/vivid-illustration-skill)。本仓库仅提供调用规则。Vivid 的模板和运行环境由用户在本地配置，图件沿用本插件的全局标准。
+默认单图 14 × 9 cm，正式 PNG 为 **1200 dpi、24 位 RGB**，约 6614 × 4252 像素。核对原始文件的物理尺寸、位深与通道。PDF 和 PNG 属于导出件，仍需交付可编辑源工程。
 
-The fifth workflow calls a separately installed [Vivid Illustration](https://github.com/yjz211/vivid-illustration-skill). Its assets and runtime stay local. The same global figure standard applies to its outputs.
+The default single figure is 14 × 9 cm. Publication PNGs use **1200 dpi, 24-bit RGB**, approximately 6614 × 4252 pixels. Check original dimensions, bit depth and channels. Include the editable project alongside PDF and PNG exports.
+
+## 本机验证范围 · Local validation scope
+
+- **MATLAB R2026b** 已试画曲面、线框、等高线、三维散点及轨迹，脚本保存并重开 FIG，输出 XLSX、JSON、PDF 与 PNG。运行示例见图型指南。
+- **Origin 2026** 通过单独安装的 EditaPlot 做了独立实例连接和三系列折线测试。原始模板通过 verify。另存的 RedPurple 工程重开后，101 行四列共 404 个数值与合成输入一致，并检查了三条曲线的颜色、线宽、字体与导出。测试中虚线设置未保留，三条曲线均为实线。此结果只覆盖本机该模板。其他版本、图型和样式需分别验证。
+- **PPTX** 已在 WPS 的 PowerPoint 兼容接口中生成并重开含原生文本、形状与连接线的示意图。目标编辑器不同需重新检查版式。
+
+MATLAB R2026b was tested on surface, wireframe, contour, scatter and trajectory views. On Origin 2026, an isolated EditaPlot run passed verification for a three-series trend chart. A separately styled RedPurple copy retained all 404 synthetic input values after reopening, with plot colors, widths, fonts and exports checked. The requested dash pattern did not persist. All three lines remained solid. Other templates and hosts need their own checks. PPTX editing and reopening were tested through the PowerPoint-compatible WPS interface.
+
+Origin 需要受支持的 Windows 主机、可调用的 Origin 和完整的 EditaPlot 环境。可在 PowerShell 中运行下方命令。助手从已安装技能的配置定位其托管解释器，仅在当前调用期间设置环境。非默认路径可设置 EDITAPLOT_SKILL_DIR。doctor 成功后仍需按 EditaPlot 流程进行实时连接、绘图和验收。
+
+Origin requires a supported Windows host, a working Origin installation and a separate full EditaPlot setup. The optional PowerShell helper locates the managed interpreter for one invocation. Use EDITAPLOT_SKILL_DIR for a custom skill path. Follow the live smoke, render and verification workflow after discovery.
+
+```powershell
+& ./scripts/invoke_editaplot.ps1 doctor
+```
 
 ## Origin 配色库 · Origin palettes
 
@@ -33,16 +46,17 @@ The library preserves the names and original order of 164 swatches across 16 pal
 
 [交互色卡 · Download HTML and open locally](docs/Origin-16.html) · [RGB / HEX CSV](docs/Origin-16.csv) · [JSON](assets/origin-palettes.json) · [选色指南 · Palette guide](references/origin-palettes.md)
 
-下载 HTML 后在浏览器打开，点击色块复制 HEX，点击名称复制整套。自动选色会根据图形用途、系列数量和项目代号筛选方案。不同图组可换代号；同一论文中已有的方法和工况沿用已记录的颜色映射。用 `--avoid` 排除近期使用的编号。
+下载 HTML 后在浏览器打开，点击色块复制 HEX，点击名称复制整套。自动选色会根据图形用途、系列数量和项目代号筛选方案。同一论文共用一个 --paper 文件，按方法名复用颜色和线型。不同论文可共用 --history 记录近期使用的色卡编号。用 `--avoid` 排除近期使用的编号。
 
-Open the downloaded HTML locally. Click a swatch to copy its HEX value or a name to copy the entire palette. Automatic selection uses plot type, series count, and a stable project key. Reuse saved method-to-color mappings for related figures. Use `--avoid` to exclude recently used palettes.
+Open the downloaded HTML locally. Click a swatch to copy its HEX value or a name to copy the entire palette. Automatic selection uses plot type, series count, and a stable project key. Use one --paper file per manuscript. Share a --history file across manuscripts to rotate eligible palettes. Use `--avoid` to exclude recently used palettes.
 
-在仓库根目录运行以下示例。脚本只依赖 Python 3 标准库，输出 HEX、RGB 和 MATLAB 矩阵。
+在仓库根目录运行以下示例。脚本只依赖 Python 3.9+ 标准库，输出 HEX、RGB 和 MATLAB 矩阵。
 
-Run these examples from the repository root. The selector uses only the Python 3 standard library and returns HEX, RGB, and a MATLAB matrix.
+Run these examples from the repository root. The selector uses only the Python 3.9+ standard library and returns HEX, RGB, and a MATLAB matrix.
 
 ```shell
-python scripts/select_palette.py --kind series --count 3 --key studyA-methods --avoid 2 6
+python scripts/select_palette.py --kind diagram --key studyA --paper paper-colors.json --history recent.json --labels Baseline Adaptive
+python scripts/select_palette.py --kind line --paper paper-colors.json --labels Adaptive Baseline
 python scripts/select_palette.py --kind diverging --palette BlueOrange
 python scripts/select_palette.py --kind sequential --palette 9 --reverse
 ```
@@ -67,8 +81,8 @@ For **Antigravity**, a native `plugins/academic-figure-studio/plugin.json` manif
 For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, `scripts/`, and `agents/` into an `academic-figure-studio` folder in an application that supports Agent Skills. Both layouts carry the same rules.
 
 ```text
-用 $academic-figure-studio 调用 Vivid，根据我的控制策略制作两版架构图，选定后导出可编辑 PPTX 和 SVG。
-Use $academic-figure-studio with Vivid to propose two control diagrams, then export the selected design as editable PPTX and SVG.
+用 $academic-figure-studio 参考 Vivid 的布局，在 PPTX 中制作可编辑的控制架构图，沿用论文中的方法色。
+Use $academic-figure-studio to build a native PPTX control diagram. Consult Vivid for layout ideas and reuse the paper palette.
 
 用 $academic-figure-studio 将这份 Excel 数据画成 Origin 论文图，保留可编辑工程并检查正式导出。
 Use $academic-figure-studio to plot these Excel data in Origin, retain the editable project, and verify the publication export.

@@ -1,11 +1,11 @@
 {
   "name": "academic-figure-studio",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "description": "统一学术制图、图件审核和出版导出验收。",
   "skills": "./skills/",
   "interface": {
     "displayName": "学术绘图工作室",
-    "shortDescription": "用统一标准制作和审核可编辑示意图、实验数据图、科研插图及混合组图",
+    "shortDescription": "统一选色，在 MATLAB、Origin 和 PPTX 中制作可编辑科研图并验收导出",
     "category": "Productivity"
   }
 }

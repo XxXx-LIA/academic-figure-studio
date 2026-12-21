@@ -1,4 +1,4 @@
 interface:
   display_name: "学术绘图工作室"
-  short_description: "统一五条科研制图路线，制作和审核论文插图、数据图、架构图及出版文件"
-  default_prompt: "请使用 $academic-figure-studio 按全局标准制作科研图并检查源文件和导出。"
+  short_description: "全稿统一选色，使用 MATLAB、Origin 或 PPTX 制作可编辑科研图并验收导出"
+  default_prompt: "请使用 $academic-figure-studio 先确定全稿配色，再按数据和论点选择图型，在 MATLAB、Origin 或 PPTX 中制图并检查原生工程和导出。"
