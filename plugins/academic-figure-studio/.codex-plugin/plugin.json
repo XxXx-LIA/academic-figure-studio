@@ -1,11 +1,11 @@
 {
   "name": "academic-figure-studio",
-  "version": "2.3.0",
-  "description": "统一学术制图、图件审核和出版导出验收。",
+  "version": "3.1.0",
+  "description": "Origin 专用 MCP 支持多图共用工程、工作簿分表、本机窗口容量实测与自动分卷。",
   "skills": "./skills/",
   "interface": {
     "displayName": "学术绘图工作室",
-    "shortDescription": "统一选色，在 MATLAB、Origin 和 PPTX 中制作可编辑科研图并验收导出",
+    "shortDescription": "使用 MATLAB、Origin 或 PPTX 原生制图，支持三维曲面与导出复核",
     "category": "Productivity"
   }
 }

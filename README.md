@@ -1,41 +1,196 @@
 # Academic Figure Studio · 学术绘图工作室
 
-**v2.3.0** 将正式制图限定为 MATLAB、Origin 和 PPTX。先确定论文配色和图件证据，再选工具，最后重开原生工程检查图元、数据与导出。
+**v3.1.0** · [安装与部署 / Setup](#setup) · [单图 / Single figure](#single) · [多图工程 / Multi-figure project](#project) · [配色 / Palettes](#palettes)
 
-**v2.3.0** uses three production formats. Plan the evidence and manuscript palette first, then reopen each native file and check its objects, data and exports.
+用 **MATLAB** 做数值与空间图，用 **Origin** 做可编辑的数据图，用 **PPTX** 做框架图、示意图和组版。三条路线共用论文配色与[全局绘图标准](references/figure-standards.md)。v3.1.0 默认把一篇论文的多张 Origin 图放入同一个 OPJU，按数据来源和列用途分 Sheet，必要时自动分卷。
 
-| 出口 · Output | 适用场景与交付 | Use and deliverables |
-| --- | --- | --- |
-| MATLAB | 仿真、统计、三维场和轨迹。交付 FIG、M 脚本、XLSX 和导出图。 | Simulation, statistics, 3D fields and trajectories. Keep the FIG, MATLAB script, plotted workbook and exports. |
-| Origin / EditaPlot | 实验数据、谱图和精细排版。保留 OPJU、数据、计划及回读记录。 | Experimental plots, spectra and fine layout. Keep the OPJU, data, render plan and readback. |
-| PPTX | 框架、控制图和组版。保留原生对象，定量面板另附源工程。 | Diagrams, control systems and assembly. Preserve editable objects and the source projects of quantitative panels. |
+Use **MATLAB** for numerical and spatial plots, **Origin** for editable data graphs and **PPTX** for diagrams and layouts. All three share a manuscript palette and the same publication checks. In v3.1.0, Origin figures share a project and reuse worksheets where possible. Large projects split into ordered volumes when needed.
 
-[Vivid](https://github.com/yjz211/vivid-illustration-skill) 仅作可选的图型与设计参考，资源库留在本地。Python 只做选色、数据处理、原生软件自动化与验收。旧版 Python 三维渲染器已由 [MATLAB 脚本](scripts/plot_spatial.m) 接替。现有图可继续使用已有工程和配色文件。
+[图型选择 / Plot selection](references/figure-types.md) · [工作流程 / Workflow](references/figure-workflow.md) · [Origin 引擎 / Native engine](references/origin-native.md) · [MCP 源码 / MCP server](scripts/origin_mcp.py)
 
-Vivid is an optional design reference. Its assets stay local. Python assists with palettes, data preparation, native application automation and validation. The [MATLAB helper](scripts/plot_spatial.m) replaces the former Python 3D renderer. Existing project and palette files remain usable.
+## 独立 Origin 引擎 · Native Origin engine
 
-[全局标准 · Standards](references/figure-standards.md) · [制作流程 · Workflow](references/figure-workflow.md) · [图型选择和 MATLAB 示例 · Plot selection and examples](references/figure-types.md)
+`academic_origin` 是本地 stdio MCP 服务。Python 负责数据校验、配色、调用桌面 Origin 和检查导出。Origin 原生创建图页、工作簿和矩阵，保存后引擎重开工程核对数据绑定。已解除 EditaPlot 依赖。可选的 [Vivid](https://github.com/yjz211/vivid-illustration-skill) 仅供设计参考。
 
-默认单图 14 × 9 cm，正式 PNG 为 **1200 dpi、24 位 RGB**，约 6614 × 4252 像素。核对原始文件的物理尺寸、位深与通道。PDF 和 PNG 属于导出件，仍需交付可编辑源工程。
+The local `academic_origin` server exposes ten tools over stdio. Python validates data, selects colors, drives desktop Origin and checks exports. Origin creates native graphs, workbooks and matrices. The engine reopens the saved project to check its data links. EditaPlot is no longer required. Vivid is an optional design reference.
 
-The default single figure is 14 × 9 cm. Publication PNGs use **1200 dpi, 24-bit RGB**, approximately 6614 × 4252 pixels. Check original dimensions, bit depth and channels. Include the editable project alongside PDF and PNG exports.
+<a id="setup"></a>
+## 安装与部署 · Setup
 
-## 本机验证范围 · Local validation scope
+### 1. 安装工作室 · Install the studio
 
-- **MATLAB R2026b** 已试画曲面、线框、等高线、三维散点及轨迹，脚本保存并重开 FIG，输出 XLSX、JSON、PDF 与 PNG。运行示例见图型指南。
-- **Origin 2026** 通过单独安装的 EditaPlot 做了独立实例连接和三系列折线测试。原始模板通过 verify。另存的 RedPurple 工程重开后，101 行四列共 404 个数值与合成输入一致，并检查了三条曲线的颜色、线宽、字体与导出。测试中虚线设置未保留，三条曲线均为实线。此结果只覆盖本机该模板。其他版本、图型和样式需分别验证。
-- **PPTX** 已在 WPS 的 PowerPoint 兼容接口中生成并重开含原生文本、形状与连接线的示意图。目标编辑器不同需重新检查版式。
+在 Windows PowerShell 中使用 Git 和 Codex CLI。将仓库放在长期保留的位置，以下命令在同一窗口依次执行。只使用 MATLAB 或 PPTX 时可跳过第 2、3 步。
 
-MATLAB R2026b was tested on surface, wireframe, contour, scatter and trajectory views. On Origin 2026, an isolated EditaPlot run passed verification for a three-series trend chart. A separately styled RedPurple copy retained all 404 synthetic input values after reopening, with plot colors, widths, fonts and exports checked. The requested dash pattern did not persist. All three lines remained solid. Other templates and hosts need their own checks. PPTX editing and reopening were tested through the PowerPoint-compatible WPS interface.
-
-Origin 需要受支持的 Windows 主机、可调用的 Origin 和完整的 EditaPlot 环境。可在 PowerShell 中运行下方命令。助手从已安装技能的配置定位其托管解释器，仅在当前调用期间设置环境。非默认路径可设置 EDITAPLOT_SKILL_DIR。doctor 成功后仍需按 EditaPlot 流程进行实时连接、绘图和验收。
-
-Origin requires a supported Windows host, a working Origin installation and a separate full EditaPlot setup. The optional PowerShell helper locates the managed interpreter for one invocation. Use EDITAPLOT_SKILL_DIR for a custom skill path. Follow the live smoke, render and verification workflow after discovery.
+Use Git and the Codex CLI in one Windows PowerShell session. Keep the checkout in a stable location. Steps 2 and 3 are only needed for the Origin integration.
 
 ```powershell
-& ./scripts/invoke_editaplot.ps1 doctor
+git clone https://github.com/XxXx-LIA/academic-figure-studio.git
+Set-Location .\academic-figure-studio
+$repo = (Get-Location).Path
+codex plugin marketplace add .
+codex plugin add academic-figure-studio@personal-research-figures
 ```
 
+已有本地仓库可在仓库根目录运行 `git pull --ff-only`，重新设置 `$repo`，在 Codex 中确认插件版本为 3.1.0。若已配置同名 MCP，先用 `codex mcp get academic_origin` 检查解释器和脚本路径，避免重复注册。
+
+For an existing checkout, run `git pull --ff-only` from its root, set `$repo` there and check that Codex shows plugin version 3.1.0. Inspect an existing server with `codex mcp get academic_origin` before changing its paths.
+
+### 2. 安装 Origin 引擎依赖 · Install engine dependencies
+
+先在当前 Windows 桌面账户中启动已授权的 Origin 或 OriginPro，完成首次启动和授权。以下使用 [uv](https://docs.astral.sh/uv/getting-started/installation/) 创建仓库外的独立环境。本机验证组合为 Windows、Origin 2026 和 64 位 Python 3.12。其他安装请先验证一张小图。
+
+Start a licensed copy of Origin or OriginPro in the interactive Windows session and complete first-run setup. The commands below use uv to create a separate runtime outside the checkout. The local validation setup used Origin 2026 and 64-bit Python 3.12 on Windows. Check one small render on other installations.
+
+| 依赖 / Dependency | 用途 / Purpose |
+| --- | --- |
+| `originpro`, `OriginExt` | [Origin 桌面自动化 / Desktop automation](https://docs.originlab.com/externalpython/) |
+| `numpy`, `pydantic` | 数值处理、网格和参数校验 / Numeric processing, grids and schema validation |
+| `Pillow`, `PyMuPDF` | 检查位图和 PDF / Inspect raster and PDF exports |
+| `mcp` | 本地工具服务 / Local tool server |
+
+版本见 [requirements-origin.txt](scripts/requirements-origin.txt)。仓库仅提供源码和依赖清单，不附带 Origin、许可证或本机 Python 环境。
+
+The requirements file pins the direct dependencies. Install Origin and the Python environment locally. No licensed software or runtime is bundled.
+
+```powershell
+$runtime = Join-Path $HOME '.codex\academic-figure-studio\runtime'
+$python = Join-Path $runtime 'Scripts\python.exe'
+if (!(Test-Path -LiteralPath $python)) { uv venv --python 3.12 $runtime }
+uv pip install --python $python -r "$repo\scripts\requirements-origin.txt"
+uv pip check --python $python
+```
+
+### 3. 注册 MCP · Register the MCP server
+
+```powershell
+$server = Join-Path $repo 'scripts\origin_mcp.py'
+codex mcp add academic_origin -- "$python" -B "$server"
+codex mcp get academic_origin
+```
+
+新开 Codex 会话，要求「调用 `academic_origin` 的 `origin_status`，报告版本和依赖」。预期版本为 `3.1.0`。此检查不启动 Origin。要验证桌面自动化，执行下方单图流程。其他支持 stdio 的客户端可将 `command` 设置为 `$python` 的实际绝对路径，`args` 依次填 `-B` 和 `$server` 的实际绝对路径。无需端口或 API Key。
+
+Open a new session and ask Codex to call `origin_status`. Expect `3.1.0` and a package list. Run a single figure to test desktop automation separately. For other stdio clients, use the absolute interpreter path as `command` and pass `-B` followed by the absolute server script path as `args`. No port or API key is required.
+
+<details>
+<summary>其他安装方式 / Other plugin layouts</summary>
+
+**Antigravity** 复制 [插件目录](plugins/academic-figure-studio) 到 `~/.gemini/config/plugins/academic-figure-studio` 或项目的 `.agents/plugins/academic-figure-studio`。独立 Skill 只需复制根目录的 `SKILL.md`、`agents/`、`assets/`、`references/` 和 `scripts/` 到同名技能目录。若只保留副本，将 `$repo` 指向实际含 `scripts/` 的技能目录。
+
+For Antigravity, copy the plugin directory to either location above. For standalone Agent Skills, keep the five root entries together in an `academic-figure-studio` directory. If you use this copy for the MCP, point `$repo` to the skill directory containing `scripts/`.
+
+</details>
+
+<a id="single"></a>
+## 从 CSV 到可编辑单图 · Single figure
+
+> 用 $academic-figure-studio 读取 D:/Paper/power.csv。用 Origin 比较 Baseline 和 Adaptive 的功率响应。先核对列名、单位和配色，再生成可编辑工程并复核导出。
+>
+> Use $academic-figure-studio to compare Baseline and Adaptive power in D:/Paper/power.csv. Verify columns, units and colors, then render in Origin and check the editable project and exports.
+
+输入为本地 UTF-8 CSV，表头唯一，最多 32 MiB、20 万行。Excel 请先核对工作表并另存 CSV。以下是 `origin_plan` 的参数示例，假设表头为 `Time,Baseline,Adaptive`，时间单位为秒，功率单位为 kW。
+
+Use a local UTF-8 CSV with unique headers, up to 32 MiB and 200,000 rows. Export the intended Excel sheet first. This `origin_plan` example assumes seconds and kW. Replace the path, column names and units with yours.
+
+```json
+{
+  "csv_path": "D:/Paper/power.csv",
+  "recipe": {
+    "kind": "line",
+    "x": "Time",
+    "y": ["Baseline", "Adaptive"],
+    "x_title": "Time (s)",
+    "y_title": "Power (kW)",
+    "paper": "StudyA",
+    "purpose": "Compare power response under the same load"
+  }
+}
+```
+
+| 工具 / Tool | 操作 / Action |
+| --- | --- |
+| `origin_inspect(csv_path)` | 读取列摘要与 SHA-256 / Inspect headers, summaries and input hash |
+| `origin_plan(csv_path, recipe)` | 确认列角色、单位和配色 / Review column roles, units and the selected palette |
+| `origin_render` | 传入 `csv_path`、确认的 `recipe`、`confirmed_sha256`、已有目录 `output_parent` 和新目录名 `name` / Supply the reviewed recipe and input hash, an existing parent and an unused child name |
+| `origin_preview(folder_path)` | 看缩略图，检查图例与遮挡 / Review the exported preview for overlaps |
+| `origin_verify(folder_path)` | 复核文件与上次原生回读记录 / Check files and the saved native readback |
+| `origin_revise(folder_path, changes, name)` | 按变化字段另建同级版本 / Rebuild a sibling version with partial recipe changes |
+
+例如 `output_parent` 为 `D:/Paper`，`name` 为 `Response`。输出包含 `figure.opju`、`figure.png`、`figure.tif`、`figure.pdf`、`data.csv`、`recipe.json` 和 `verification.json`。PNG 和 TIF 为 14 × 9 cm、6614 × 4252 px、1200 dpi、24 位 RGB。最终按实尺寸检查标签、误差说明和三维遮挡。
+
+For this example, look under `D:/Paper/Response`. Check the PNG and PDF at publication size. A 3D PDF may contain raster elements. After manual edits, review the new export separately. Revision and project assembly rebuild from the CSV and recipe, so they do not preserve manual OPJU edits.
+
+**九种原生图型 / Nine native graph types**
+
+| 研究问题 / Question | `kind` | 数据要求 / Data |
+| --- | --- | --- |
+| 趋势、局部细节、相关性 / Trend, detail, association | `line`, `detail`, `scatter` | `detail` 另传 `zoom: [start, end]` / Supply an in-range zoom interval |
+| 不确定性 / Uncertainty | `error` | `errors` 对应各系列，`uncertainty` 取 `SD`、`SE` 或 `CI half-width` / One symmetric half-width column per series |
+| 分类比较、构成 / Categories and composition | `bar`, `stacked` | 唯一类别，堆叠量非负且可加 / Unique categories, additive nonnegative stacks |
+| 分布与尾部 / Distribution and tails | `ecdf` | 唯一样本 ID 和原始样本 / Unique IDs and raw observations |
+| 三维响应与俯视图 / Surface and plan view | `surface`, `contour` | 等距完整 XYZ 网格，`y` 为单元素列表，指定 `z`、`z_title` / Complete regular XYZ grid, one Y column and a named Z axis |
+
+<details>
+<summary>不经 MCP 直接调用引擎 / Use the engine directly without MCP</summary>
+
+从仓库根目录使用第 2 步的解释器运行 Python。`draft` 只做规划。确认单位、数据和配色后再执行最后一行，输出父目录必须存在。
+
+Run Python from the checkout root with the interpreter from step 2. Inspect the plan before uncommenting the final line. The parent directory must already exist.
+
+```python
+import sys
+sys.path.insert(0, "scripts")
+from origin_plan import Recipe
+from origin_engine import draft, render
+
+source = "D:/Paper/power.csv"
+recipe = Recipe(kind="line", x="Time", y=["Baseline", "Adaptive"],
+                x_title="Time (s)", y_title="Power (kW)", paper="StudyA",
+                purpose="Compare power response under the same load")
+plan = draft(source, recipe)
+print(plan)
+# render(source, Recipe(**plan["recipe"]), plan["sha256"], "D:/Paper", "Response")
+```
+
+</details>
+
+<a id="project"></a>
+## 一篇论文一个工程 · Multi-figure project
+
+> 将这篇论文的 Origin 图按图号放入一个 OPJU。响应曲线和局部放大图共用 Data 工作簿的 Response 表。先报告分表和窗口预算，必要时分卷，同时导出每幅图。
+>
+> Build one OPJU in figure order. Share the Response sheet in Data between the full and zoomed views. Show the window budget first, split only when needed and export each figure.
+
+1. `origin_project_plan(figures, max_windows)` 预览 1–120 张图的分表与分卷，无需启动 Origin。每项使用已有单图输出目录 `folder`，或使用 `csv_path`、`recipe`、`confirmed_sha256`。可指定 `title`、`book` 和 `sheet`。两个图共用一张表时，源数据、所选列和列角色须一致。
+2. `origin_capacity(test_windows=31)` 可选。它用临时工程实际建窗、保存并重开。`verified_total` 是已验证的总窗口数，`license_max` 为空表示授权上限未知。图页、工作簿、矩阵簿各占窗口，Sheet 和图层不另计。例如 9 张图、1 本 Data、1 本 Grids 共需 11 个窗口。
+3. `origin_project` 在本机按需实测容量并创建新目录。可选的 `max_windows` 只能下调预算。默认只交付工程与清单，`export_figures: true` 另导出各图。首本工作簿的 `Index` 表和 `project.json` 记录图页、来源与分卷。
+
+Plan first with `origin_project_plan`. Each entry accepts either a prior single-figure output folder or a CSV, recipe and confirmed hash. Reuse a sheet for identical sources and column assignments. The optional `origin_capacity` probe gives a verified lower bound on [total project windows](https://docs.originlab.com/quick-help/student-window-limit/). The project builder checks capacity on this machine and respects a lower `max_windows` if supplied. It saves `Paper.opju` or numbered volumes such as `Paper-01.opju`, with an `Index` worksheet and `project.json`. Keep the original inputs for future revisions.
+
+**`origin_project` 参数示例 / Example arguments**
+假设已有两个单图结果目录。预规划时只传下面的 `figures` 数组。
+This assumes two existing single-figure folders. Pass only the `figures` field to the planning tool.
+
+```json
+{
+  "figures": [
+    {"folder": "D:/Paper/Response", "book": "Data", "sheet": "Response", "title": "Full response"},
+    {"folder": "D:/Paper/Zoom", "book": "Data", "sheet": "Response", "title": "Settling detail"}
+  ],
+  "output_parent": "D:/Paper",
+  "name": "Figures",
+  "export_figures": true
+}
+```
+
+### 常见问题 · Troubleshooting
+
+- **找不到工具 / Missing tools** — 检查 `codex mcp get academic_origin` 中的两个绝对路径，确认依赖装在该解释器下，重新开启会话。Check both absolute paths and the interpreter packages, then start a fresh session.
+- **状态正常但无法绘图 / Status OK, render fails** — 手动确认桌面 Origin 能新建和保存工程，检查授权提示与输出目录权限。一次运行一个绘图任务。Check desktop activation and write access. Run one job at a time.
+- **输入改变或目录重名 / Changed input or existing destination** — 重新检查 CSV、规划并确认哈希，换用新目录名。Reinspect and replan after edits. Use a fresh destination.
+- **修改已有工程 / Manual changes** — 重新制图从 CSV 和配方开始，手工修改的 OPJU 需单独保留。Keep manually edited projects separately.
+
+<a id="palettes"></a>
 ## Origin 配色库 · Origin palettes
 
 16 套配色，共 164 个色块，保留 Origin 中的名称和从左到右的色序。可直接说「用第 11 套 BlueOrange 画两组对比图」，或「为这三条曲线自动选色，避开上次的第 2、6 套」。
@@ -59,33 +214,6 @@ python scripts/select_palette.py --kind diagram --key studyA --paper paper-color
 python scripts/select_palette.py --kind line --paper paper-colors.json --labels Adaptive Baseline
 python scripts/select_palette.py --kind diverging --palette BlueOrange
 python scripts/select_palette.py --kind sequential --palette 9 --reverse
-```
-
-## 安装与使用 · Installation and usage
-
-在克隆或解压后的仓库根目录运行以下命令安装 Codex 插件。
-
-From the root of a cloned or extracted copy of this repository, run the following commands to install the Codex plugin.
-
-```shell
-codex plugin marketplace add .
-codex plugin add academic-figure-studio@personal-research-figures
-```
-
-对于 **Antigravity**，本仓库已提供原生插件清单 `plugins/academic-figure-studio/plugin.json`（与 Codex 的 `.codex-plugin/plugin.json` 共存）。将 `plugins/academic-figure-studio/` 目录复制到 `~/.gemini/config/plugins/academic-figure-studio`（全局生效）或项目根目录的 `.agents/plugins/academic-figure-studio` 即可直接作为原生插件启用。
-
-For **Antigravity**, a native `plugins/academic-figure-studio/plugin.json` manifest is included alongside `.codex-plugin/plugin.json`. Copy `plugins/academic-figure-studio/` to `~/.gemini/config/plugins/academic-figure-studio` (global) or `.agents/plugins/academic-figure-studio` (workspace) to enable it as a native plugin.
-
-也可以将根目录的 `SKILL.md`、`references/`、`assets/`、`scripts/` 和 `agents/` 复制到支持 Agent Skills 的应用的 `academic-figure-studio` 目录。插件版和独立 Skill 版包含相同规则。
-
-For standalone use, copy the root `SKILL.md`, `references/`, `assets/`, `scripts/`, and `agents/` into an `academic-figure-studio` folder in an application that supports Agent Skills. Both layouts carry the same rules.
-
-```text
-用 $academic-figure-studio 参考 Vivid 的布局，在 PPTX 中制作可编辑的控制架构图，沿用论文中的方法色。
-Use $academic-figure-studio to build a native PPTX control diagram. Consult Vivid for layout ideas and reuse the paper palette.
-
-用 $academic-figure-studio 将这份 Excel 数据画成 Origin 论文图，保留可编辑工程并检查正式导出。
-Use $academic-figure-studio to plot these Excel data in Origin, retain the editable project, and verify the publication export.
 ```
 
 ## 论文审核联动 · Manuscript review

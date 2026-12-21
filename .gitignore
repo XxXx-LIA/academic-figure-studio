@@ -1,0 +1,22 @@
+# Local interpreters, dependencies and user settings
+.venv/
+venv/
+runtime/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.uv-cache/
+.pytest_cache/
+# Local work, test data and generated figures
+work/
+outputs/
+tests/
+test-results/
+*.opju
+*.opj
+*.fig
+*.tif
+*.tiff
+paper-colors.json
+recent.json

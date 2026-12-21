@@ -50,6 +50,6 @@ python scripts/select_palette.py --palette 11 --kind diverging
 
 ## 应用到三个出口
 
-- Origin / EditaPlot：按同名原生颜色列表或逐系列 RGB 应用。仅在当前 EditaPlot 模板确实支持时传入精确颜色（例如支持自定义样式的 XPS）。个人编号不能充当内置 palette_id。若引擎不支持，保留已验证的原始计划与工程，在可编辑工程副本中用 Origin 设置颜色、保存并重新导出，回读实际系列颜色。无法落实时列出未应用项。保留固定语义图的配色约束。
+- Origin 原生引擎按全稿卡号和有序角色选色。读取方案中的 ink、tints 和实际回读。三维曲面与等高线共享连续色阶和范围。配色无法复用时报告限制。
 - MATLAB 使用选色结果中的矩阵设置 colororder、单条曲线 Color 或 colormap。使用[三维脚本](figure-types.md)时传入本次选色输出 JSON。分类结果的 series 数组保存原始名称和从零开始的全稿索引，按名称匹配曲线，避免含空格或连字符的键在 MATLAB 中被改名。
 - PPTX 在原生对象上指定 RGB，标题线、箭头和算法模块描边复用相应原色，浅填充配深色文字。重新打开并核对主题色替换。
