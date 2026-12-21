@@ -1,5 +1,14 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "academic-figure-studio",
+  "displayName": "学术绘图工作室",
+  "version": "3.1.0",
+  "description": "使用 MATLAB、Origin（academic_origin MCP）或 PPTX 制作可编辑学术图件与混合组图，统一全稿配色、三维空间图、多图单 OPJU 工程及出版导出验收。",
   "author": "XxXx-LIA",
-  "repository": "https://github.com/XxXx-LIA/academic-figure-studio"
+  "repository": "https://github.com/XxXx-LIA/academic-figure-studio",
+  "suggestedPrompts": [
+    "读取这份 CSV，用 Origin 制作可编辑数据图，核对列名、单位和全稿配色并验收导出。",
+    "为一篇论文的多张 Origin 图规划工程结构，优先合并到同一个 OPJU 分 Sheet 管理。",
+    "使用 MATLAB 或 PPTX 制作三维空间图或方法框架图，按最终出版尺寸检查图件质量。"
+  ]
 }
