@@ -3,7 +3,7 @@ import json,os,sys,subprocess,struct,re,ctypes,io
 from pathlib import Path
 from collections import Counter
 from contextlib import contextmanager
-from origin_plan import Recipe,prepare,table,local,require,digest,VERSION
+from origin_plan import Recipe,prepare,table,local,require,digest,VERSION,page_pixels
 
 FILES=('data.csv','recipe.json','figure.opju','figure.png','figure.tif','figure.pdf')
 ROOT=Path(__file__).resolve().parent
@@ -44,23 +44,35 @@ def owned():
     finally:
         k.CloseHandle(ctypes.c_void_p(handle))
 
+def figure_pixels(folder):
+    path=folder/'recipe.json'
+    if path.exists():
+        return page_pixels(read(folder,'recipe.json')['recipe'].get('width_cm',14))
+    # Per-graph export directories in an OPJU project share one project manifest.
+    for project in read(folder.parent,'project.json')['projects']:
+        for item in project['figures']:
+            if item['graph']==folder.name:
+                return page_pixels(item['recipe'].get('width_cm',14))
+    raise ValueError('Missing figure recipe')
+
 def preview(folder):
     from PIL import Image
     with Image.open(inside(folder,'figure.png')) as im:
-        require(im.size==(6614,4252),'Unexpected dimensions')
+        require(im.size==figure_pixels(folder),'Unexpected dimensions')
         im.thumbnail((1120,720))
         buf=io.BytesIO()
         im.save(buf,format='PNG')
         return buf.getvalue()
 
-def audit(folder):
+def audit(folder,width_cm=None):
+    expected=figure_pixels(folder) if width_cm is None else page_pixels(width_cm)
     from PIL import Image
     import pymupdf
     info={}
     for ext in ('png','tif'):
         f=inside(folder,'figure.'+ext)
         with Image.open(f) as im:
-            require(im.size==(6614,4252) and im.mode=='RGB' and all(abs(a-1200)<.01 for a in im.info['dpi']),f'Unexpected {ext} {im.size} {im.mode} {im.info.get("dpi")}')
+            require(im.size==expected and im.mode=='RGB' and all(abs(a-1200)<.01 for a in im.info['dpi']),f'Unexpected {ext} {im.size} {im.mode} {im.info.get("dpi")}')
             im.load()
             info[ext]=dict(px=im.size,rgb=im.mode,dpi=list(map(float,im.info['dpi'])))
             if ext=='png':

@@ -125,7 +125,7 @@ def render_project(figures,output_parent,name,max_windows=None,export_figures=Fa
             project['sha256']=digest((tmp/project['file']).read_bytes())
             if export_figures:
                 for graph in project['figures']:
-                    graph['exports']=audit(tmp/graph['graph'])
+                    graph['exports']=audit(tmp/graph['graph'],graph['recipe']['width_cm'])
         save(tmp/'project.json',result)
         # Publish the finished directory on the same filesystem. Windows refuses collisions.
         require(not dest.exists(),'Destination created by another process')

@@ -1,12 +1,29 @@
 # Academic Figure Studio · 学术绘图工作室
 
-**v3.1.0** · [安装与部署 / Setup](#setup) · [单图 / Single figure](#single) · [多图工程 / Multi-figure project](#project) · [配色 / Palettes](#palettes)
+**v3.1.0** · [图幅 / A4](#a4) · [安装与部署 / Setup](#setup) · [单图 / Single figure](#single) · [多图工程 / Multi-figure project](#project) · [配色 / Palettes](#palettes)
 
 用 **MATLAB** 做数值与空间图，用 **Origin** 做可编辑的数据图，用 **PPTX** 做框架图、示意图和组版。三条路线共用论文配色与[全局绘图标准](references/figure-standards.md)。v3.1.0 默认把一篇论文的多张 Origin 图放入同一个 OPJU，按数据来源和列用途分 Sheet，必要时自动分卷。
 
 Use **MATLAB** for numerical and spatial plots, **Origin** for editable data graphs and **PPTX** for diagrams and layouts. All three share a manuscript palette and the same publication checks. In v3.1.0, Origin figures share a project and reuse worksheets where possible. Large projects split into ordered volumes when needed.
 
 [图型选择 / Plot selection](references/figure-types.md) · [工作流程 / Workflow](references/figure-workflow.md) · [Origin 引擎 / Native engine](references/origin-native.md) · [MCP 源码 / MCP server](scripts/origin_mcp.py)
+
+<a id="a4"></a>
+## A4 版式与字重 · A4 layout and typography
+
+A4 单栏正文有效宽度为 **19 cm**。双栏按目标模板的栏宽和栏间距核对。图宽包含轴标题、图例、色标与留白，组图按整组外框计算。
+
+The A4 single-column text area is **19 cm** wide. For two-column layouts, check the actual column width and gutter. Measure the entire figure or panel group, including labels, legend, color scale and margins.
+
+| 图宽 / Width | 适用位置 / Placement | 模板导出像素 / Pixels at 1200 dpi, 9 cm high |
+| --- | --- | --- |
+| 9 cm | 双栏中的一栏、并排小图 / One narrow column or side-by-side figures | 4252 × 4252 |
+| 14 cm | 中等宽度独立图，默认值 / Medium standalone figure, default | 6614 × 4252 |
+| 19 cm | 单栏通宽、双栏跨栏 / Full text width or spanning both columns | 8976 × 4252 |
+
+Origin 在各图的 `recipe` 中设置 `width_cm`，同一 OPJU 可混用三档图宽。MATLAB 的 [plot_spatial](scripts/plot_spatial.m) 使用 `WidthCm=19` 等参数。两者省略图宽时沿用 14 cm，模板高 9 cm。PPTX 按成稿宽度排版。三个出口的坐标轴标题、刻度标签和子图编号分别使用 Times New Roman **10、9、10 pt** 常规字重，轴线保持 1 pt。
+
+Set `width_cm` in each Origin recipe. A single OPJU can contain all three widths. In MATLAB, pass `WidthCm=19` or another listed width to `plot_spatial`. Both templates default to 14 cm wide and 9 cm high. Lay out PPTX figures at their final width. Across all three formats, use regular Times New Roman for axis titles (10 pt), tick labels (9 pt) and panel labels (10 pt). Keep axis lines at 1 pt.
 
 ## 独立 Origin 引擎 · Native Origin engine
 
@@ -97,6 +114,7 @@ Use a local UTF-8 CSV with unique headers, up to 32 MiB and 200,000 rows. Export
   "csv_path": "D:/Paper/power.csv",
   "recipe": {
     "kind": "line",
+    "width_cm": 14,
     "x": "Time",
     "y": ["Baseline", "Adaptive"],
     "x_title": "Time (s)",
@@ -116,7 +134,7 @@ Use a local UTF-8 CSV with unique headers, up to 32 MiB and 200,000 rows. Export
 | `origin_verify(folder_path)` | 复核文件与上次原生回读记录 / Check files and the saved native readback |
 | `origin_revise(folder_path, changes, name)` | 按变化字段另建同级版本 / Rebuild a sibling version with partial recipe changes |
 
-例如 `output_parent` 为 `D:/Paper`，`name` 为 `Response`。输出包含 `figure.opju`、`figure.png`、`figure.tif`、`figure.pdf`、`data.csv`、`recipe.json` 和 `verification.json`。PNG 和 TIF 为 14 × 9 cm、6614 × 4252 px、1200 dpi、24 位 RGB。最终按实尺寸检查标签、误差说明和三维遮挡。
+例如 `output_parent` 为 `D:/Paper`，`name` 为 `Response`。输出包含 `figure.opju`、`figure.png`、`figure.tif`、`figure.pdf`、`data.csv`、`recipe.json` 和 `verification.json`。本例图宽为 14 cm，PNG 和 TIF 为 6614 × 4252 px、1200 dpi、24 位 RGB。其他图宽见[图幅表](#a4)。最终按实尺寸检查标签、误差说明和三维遮挡。
 
 For this example, look under `D:/Paper/Response`. Check the PNG and PDF at publication size. A 3D PDF may contain raster elements. After manual edits, review the new export separately. Revision and project assembly rebuild from the CSV and recipe, so they do not preserve manual OPJU edits.
 

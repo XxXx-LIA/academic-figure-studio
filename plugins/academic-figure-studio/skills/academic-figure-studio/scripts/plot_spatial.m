@@ -7,6 +7,7 @@ arguments
     xyz (1,3) string
     planFile (1,1) string
     out (1,1) string
+    opts.WidthCm (1,1) double {mustBeMember(opts.WidthCm,[9 14 19])} = 14
     opts.Series (1,1) string = ""
     opts.Order (1,1) string = ""
     opts.Labels (1,3) string = ["","",""]
@@ -72,11 +73,13 @@ else
 end
 suffix=[".fig",".xlsx",".png",".pdf",".json"];
 assert(~any(isfile(out+suffix)),'Output exists. Choose a fresh prefix.');
-f=figure('Visible','off','Units','centimeters','Position',[2 2 14 9],'Color','w', ...
-    'PaperUnits','centimeters','PaperSize',[14 9],'PaperPosition',[0 0 14 9],'MenuBar','none','ToolBar','none');
+pageCm=[opts.WidthCm 9];
+pagePx=round(pageCm*1200/2.54);
+f=figure('Visible','off','Units','centimeters','Position',[2 2 pageCm],'Color','w', ...
+    'PaperUnits','centimeters','PaperSize',pageCm,'PaperPosition',[0 0 pageCm],'MenuBar','none','ToolBar','none');
 cleanup=onCleanup(@()close(f));
 a=axes(f,'Position',[.13 .17 .82 .77],'FontName','Times New Roman','FontSize',9,...
-    'FontWeight','bold','LineWidth',1,'TickDir','in','Box','on','Color','w');
+    'FontWeight','normal','LineWidth',1,'TickDir','in','Box','on','Color','w');
 hold(a,'on');grid(a,'off');
 if field
     a.Position=[.135 .175 .66 .75];
@@ -100,8 +103,8 @@ if field
     end
     if kind~="wireframe"
         pos=a.Position;cb=colorbar(a);a.Position=pos;cb.Position=[.84 .19 .03 .71];
-        set(cb,'FontName','Times New Roman','FontSize',9,'FontWeight','bold','LineWidth',1);
-        if kind=="contour",cb.Label.String=tags(3);cb.Label.FontSize=10;cb.Label.FontWeight='bold';end
+        set(cb,'FontName','Times New Roman','FontSize',9,'FontWeight','normal','LineWidth',1);
+        if kind=="contour",cb.Label.String=tags(3);cb.Label.FontSize=10;cb.Label.FontWeight='normal';end
     end
 else
     styles=["-","--","-.",":"];symbols=["o","s","^","d","v","p","*","x"];
@@ -135,8 +138,8 @@ if kind~="contour"
 end
 if opts.Equal,daspect(a,[1 1 1]);end
 xlabel(a,tags(1));ylabel(a,tags(2));
-set(a,'FontSize',9,'FontSizeMode','manual');
-set([a.XLabel a.YLabel a.ZLabel],'FontName','Times New Roman','FontSize',10,'FontSizeMode','manual','FontWeight','bold');
+set(a,'FontSize',9,'FontSizeMode','manual','FontWeight','normal');
+set([a.XLabel a.YLabel a.ZLabel],'FontName','Times New Roman','FontSize',10,'FontSizeMode','manual','FontWeight','normal');
 drawnow;
 savefig(f,out+".fig");
 writetable(T,out+".xlsx");
@@ -144,15 +147,15 @@ meta=struct('kind',kind,'xyz',xyz,'options',opts,'plan',P);
 fid=fopen(out+".json",'w','n','UTF-8');assert(fid>=0);fprintf(fid,'%s',jsonencode(meta));fclose(fid);
 g=openfig(out+".fig",'new','invisible');done=onCleanup(@()close(g));
 assert(~isempty(findall(g,'Type','axes')));
-set(g,'PaperUnits','centimeters','PaperSize',[14 9],'PaperPosition',[0 0 6613.9 4251.9]*2.54/1200);
+set(g,'PaperUnits','centimeters','PaperSize',pageCm,'PaperPosition',[0 0 (pagePx-0.1)]*2.54/1200);
 print(g,out+".png",'-dpng','-r1200');
 info=imfinfo(out+".png");
-assert(abs(info.Width-6614)<=1 && abs(info.Height-4252)<=1 && info.BitDepth==24 && ...
+assert(abs(info.Width-pagePx(1))<=1 && abs(info.Height-pagePx(2))<=1 && info.BitDepth==24 && ...
     strcmp(info.ColorType,'truecolor') && abs(info.XResolution-47244)<=1 && ...
     abs(info.YResolution-47244)<=1 && strcmpi(info.ResolutionUnit,'meter'),'Inspect PNG size, DPI and color format.');
 if ismember(kind,["surface","contour"])
     exportgraphics(g,out+".pdf",'ContentType','image','Resolution',1200,'Units','centimeters', ...
-        'Width',14,'Height',9,'Padding','figure','BackgroundColor','white');
+        'Width',pageCm(1),'Height',pageCm(2),'Padding','figure','BackgroundColor','white');
 else
     print(g,out+".pdf",'-dpdf','-vector');
 end

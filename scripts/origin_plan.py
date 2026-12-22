@@ -60,7 +60,13 @@ def inspect_csv(path):
     return dict(sha256=digest(blob),rows=len(rows),columns=columns,
                 guidance='Confirm units, x/y roles, uncertainty definition and grid meaning. No fitting or imputation.')
 
+def page_pixels(width_cm):
+    """A4 template sizes in pixels at publication resolution."""
+    require(width_cm in (9,14,19),'Choose a figure width of 9, 14 or 19 cm')
+    return round(width_cm*1200/2.54),round(9*1200/2.54)
+
 class Recipe(BaseModel):
+    width_cm: Literal[9,14,19]=Field(default=14,description="A4 figure width in cm. Use 9 for one narrow column, 14 for medium, 19 for full width. Template height 9 cm.")
     model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
     kind: Literal['line','detail','scatter','error','bar','stacked','ecdf','surface','contour']
     x: str=Field(description='Exact CSV column, or sample ID for ECDF')

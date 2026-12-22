@@ -44,5 +44,6 @@ plot_spatial("trajectory3d","paths.csv",["Travel (mm)" "Offset (mm)" "Height (mm
     "series.json","F02",Series="Mode",Order="Time (s)",Equal=true);
 ```
 
+- `WidthCm` 指定图宽，可选 9、14、19，默认 14，模板高 9 cm。例如在上面的调用中增加 `WidthCm=19` 可生成通宽图。
 - 列名逐字匹配，轴名默认取列名，可用 Labels 指定三个带单位的轴名。轨迹必须提供组内唯一、有限的排序值。散点省略 Order。未给 Series 时用 samples 作为唯一角色。保持类别列为文本，检查导入后的名称和单位。
 - 规则网格用单个数据表，缺格或重复时先核查。双向场用论文模式的 diverging 计划，指定 Center 和跨越基准的 Limits。双向色标必须在物理基准处为白色。单色线框用 sequential 计划。用 View 指定方位和仰角，用 Equal 设置同量纲空间等比。重开核对标签、图例、投影、遮挡和色限。体数据等值面等其他图型应另写 MATLAB 脚本或选已验证的 Origin 模板。
